@@ -1,0 +1,8 @@
+{
+  "idempotent": true,
+  "events": [
+    "timeout",
+    "transient",
+    "success"
+  ]
+}
