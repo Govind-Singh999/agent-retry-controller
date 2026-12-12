@@ -5,7 +5,7 @@ def run(data):
     result=[]
     for i,event in enumerate(data['events'][:attempts]):
         if event=='success': result.append({'attempt':i+1,'action':'stop_success'});break
-        if event not in ('timeout','rate_limit','transient') or not data.get('idempotent',False) or i+1==attempts: result.append({'attempt':i+1,'action':'stop_failure'});break
+        if event not in ('timeout','rate_limit','transient') or data.get('idempotent',False) is not True or i+1==attempts: result.append({'attempt':i+1,'action':'stop_failure'});break
         result.append({'attempt':i+1,'action':'retry','delay_seconds':min(cap,base*2**i)})
     return result
 
