@@ -1,7 +1,9 @@
 """Bounded exponential retry planner with idempotency checks and error classification."""
+import math
+
 def run(data):
     attempts=int(data.get('max_attempts',3)); base=float(data.get('base_seconds',1)); cap=float(data.get('cap_seconds',30))
-    if attempts<1 or attempts>20 or base<0 or cap<0: raise ValueError('Invalid retry policy')
+    if attempts<1 or attempts>20 or not math.isfinite(base) or not math.isfinite(cap) or base<0 or cap<0: raise ValueError('Invalid retry policy')
     result=[]
     for i,event in enumerate(data['events'][:attempts]):
         if event=='success': result.append({'attempt':i+1,'action':'stop_success'});break
